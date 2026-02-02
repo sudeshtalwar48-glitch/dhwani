@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For You 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #ffe9f2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* floating hearts */
+.heart {
+  position: absolute;
+  color: #ff6b9c;
+  font-size: 20px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); opacity:0; }
+  to { transform: translateY(-10vh); opacity:0.8; }
+}
+
+.card {
+  background: white;
+  padding: 35px;
+  border-radius: 25px;
+  text-align: center;
+  width: 90%;
+  max-width: 380px;
+  box-shadow: 0 20px 40px rgba(255, 105, 150, 0.3);
+  animation: pop 0.8s ease;
+}
+
+@keyframes pop {
+  from {transform:scale(.9); opacity:0;}
+  to {transform:scale(1); opacity:1;}
+}
+
+h1 {
+  font-size: 22px;
+  color: #ff4f87;
+}
+
+p {
+  color: #666;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg,#ff6b9c,#ff4f87);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.hidden { display:none; }
+
+.final h1 {
+  font-size: 24px;
+}
+
+.final p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- Q1 -->
+  <div id="q1">
+    <h1>Will you be my Valentine? 💘</h1>
+    <button onclick="goTo(2)">YES 🥰</button>
+    <button onclick="goTo(2)">Obviously 😌</button>
+  </div>
+
+  <!-- Q2 -->
+  <div id="q2" class="hidden">
+    <h1>Do you want gifts on all 7 days? 🎁</h1>
+    <button onclick="goTo(3)">Yesss 😍</button>
+    <button onclick="goTo(3)">Surprise me 😉</button>
+  </div>
+
+  <!-- Q3 -->
+  <div id="q3" class="hidden">
+    <h1>Do you want a bigger official ask-out? 😳💐</h1>
+    <button onclick="goTo(4)">YES PLEASE 🥹</button>
+    <button onclick="goTo(4)">I’m ready 👀</button>
+  </div>
+
+  <!-- Q4 -->
+  <div id="q4" class="hidden">
+    <h1>Are you happy? 💗</h1>
+    <button onclick="finish()">Very happy 🥰</button>
+    <button onclick="finish()">You make me happy 💘</button>
+  </div>
+
+  <!-- FINAL -->
+  <div id="final" class="hidden final">
+    <h1>Thank you for being you 💖</h1>
+    <p>You just made my heart very full 🥹<br>
+    Screenshot this and send it to me? 😌💌</p>
+  </div>
+
+</div>
+
+<script>
+function goTo(n) {
+  document.querySelectorAll(".card > div").forEach(div => {
+    div.classList.add("hidden");
+  });
+  document.getElementById("q"+n).classList.remove("hidden");
+}
+
+function finish() {
+  document.querySelectorAll(".card > div").forEach(div => {
+    div.classList.add("hidden");
+  });
+  document.getElementById("final").classList.remove("hidden");
+}
+
+/* hearts generator */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*20) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}, 700);
+</script>
+
+</body>
+</html>
